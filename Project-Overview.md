@@ -2,7 +2,7 @@
 The goal of this project is to develop a real-time plane traffic monitor for Brisbane Airport, where planes are tracked using an RTL2832U to receive ADS-B transponder packets. To inform the user of traffic information, a speaker will announce relevant information such as flight codes and take-off/landing information. As the user may desire control over the speaker volume, an ultrasonic sensor will be used to implement gesture detection for convenient control. Meanwhile, plane position information will be visualised using mapping software.
 
 # Deliverables and Key Performance Indicators
-The four main deliverables of this project are the RTL2832U node, the ultrasonic node, the speaker node and the visualisation software. To evaluate whether the deliverables have been implemented effectively, the following Key Performance Indicators were developed:
+The four main elements of this project are the RTL2832U node, the ultrasonic node, the speaker node and the visualisation software. To evaluate whether the elements have been implemented effectively, the following Key Performance Indicators were developed:
 
 1. **Speaker volume** - speaker volume can be accurately adjusted using hand gestures detected by the ultrasonic sensor. The algorithm interpreting raw data from the sensor allows the user to easily control the volume without harsh transitions.
 2. **Announcements** - the speaker can correctly announce traffic information such as the flight code of a plane taking off or landing. Audio should be clear and understandable.
