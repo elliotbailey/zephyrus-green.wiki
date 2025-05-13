@@ -6,7 +6,7 @@ The four main deliverables of this project are the RTL2832U node, the ultrasonic
 
 1. **Speaker volume** - speaker volume can be accurately adjusted using hand gestures detected by the ultrasonic sensor. The algorithm interpreting raw data from the sensor allows the user to easily control the volume without harsh transitions.
 2. **Announcements** - the speaker can correctly announce traffic information such as the flight code of a plane taking off or landing. Audio should be clear and understandable.
-3. **Reliable communication** - communication using MQTT must be reliable and function when connected to WiFi. UART connections must also function reliably. Packets sent by one device should be received and actioned within 100ms on another.
+3. **Reliable communication** - communication using MQTT must be reliable and function when connected to WiFi. UART connections must also function reliably. Packets sent by one device should be received and actioned within 100ms by another.
 4. **Plane tracking** - combining a Kalman filter with incoming ADS-B packets from the SDR should result in a smooth model of real-time aircraft position and velocity. Tracking should not be jittery or inaccurate.
 5. **Dashboard** - the locations of planes should update frequently (>1Hz) on the dashboard and the dashboard must allow for clear and convenient viewing of nearby traffic. Information on the dashboard must be synchronised with announcements made by the speaker.
 
