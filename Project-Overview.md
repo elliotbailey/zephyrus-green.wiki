@@ -15,12 +15,42 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 ![hardware system overview drawio](https://github.com/user-attachments/assets/6478c334-f95d-4e4a-ab25-44b2a494c416)
 
 # Sensor Integration
+The two data sources in this project are the RTL2832U SDR and an ultrasonic sensor. The SDR receives ADS-B packets which contain information about aircraft in its vicinty including aircraft position, velocity and operational status. The ultrasonic sensor is used to collect distance information which will be used to interpret hand gesture motions to control the speaker volume.
+
+## RTL2832U
+Packets will be received from the RTL2832U dongle by the Nucleo L496ZG board over a USB connection. The packets will be locally parsed, and then useful metrics such as positional information attached to plane codes will be forwarded to the base node over a wired UART connection.
+
+## Ultrasonic Ranger
+The ultrasonic ranger will be integrated by connecting it to GPIO pins on the Disco L475 IOT01 board. Data will be processed on the board, and then resulting volume adjustment information will be forwarded to the base node over Wifi using MQTT.
 
 # Wireless Network Communication
 
 # Algorithms
 
 # DIKW Pyramid
+The following DIKW Pyramid abstraction was developed 
+## Data
+- Timestamped raw ADS-B transponder packets received by the SDR
+- Ultrasonic ranger pulse duration measurements
+
+## Information
+Parsing transponder packets can reveal the following information:
+- Aircraft latitude and longitude
+- Aircraft velocity information
+- Aircraft general information such as ICAO address and operation status
+
+Processing the ultrasonic ranger data gleans:
+- Distance of object from ultrasonic ranger
+
+## Knowledge
+- Aircraft history through time-ordered sequence of positional and operational information
+- Hand movement over time based on ultrasonic distance readings
+
+## Wisdom
+- Prediction of future flight path
+- Announcements of important events such as plane taking off/landing
+- Calculated intent of user based on hand movement over time and corresponding speaker level adjustment (e.g., lowering hand indicates reducing the speaker volume)
+
 
 # Project Management
 
