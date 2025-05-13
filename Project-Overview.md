@@ -24,8 +24,15 @@ Packets will be received from the RTL2832U dongle by the Nucleo L496ZG board ove
 The ultrasonic ranger will be integrated by connecting it to GPIO pins on the Disco L475 IOT01 board. Data will be processed on the board, and then resulting volume adjustment information will be forwarded to the base node over Wifi using MQTT.
 
 # Wireless Network Communication
+The MQTT protocol will be used to communicate between each node and the viewing PC. The MQTT broker will be a HiveMQ cloud server. The base node will be responsible for handling incoming data from the ultrasonic node and the SDR node (although the latter will communicate over UART). It will then publish MQTT messages to the PC viewing software and the speaker node. Low latency is desirable (<100ms). The maximum USB data rate supported by the Nucleo board is 12 Mb/s (USB full speed mode). Then, the incoming SDR data will be processed and likely reduced in size as irrelevant information is discarded. Remaining data will be transferred to the base node over UART which, at 115200 baud, will have a data rate of 0.1152 Mb/s. Thus, this is the maximum rate that the wireless network would have to support.
+
+A message protocol diagram is provided below:
+![message protocol diagram](https://github.com/user-attachments/assets/be6307eb-d244-497a-aec7-11f4afb25384)
 
 # Algorithms
+Aircraft positional and velocity data will be input into a Kalman filter to allow smooth and reliable estimates for aircraft tracking, avoiding jittery or inaccurate data resulting from missed packets. In particular, this may aid in tracking planes towards the edge of the SDR's range.
+
+Kalman filtering will also be used on the data collected by the ultrasonic node to smooth out physical noise in the user's gestures. 
 
 # DIKW Pyramid
 The following DIKW Pyramid abstraction was developed 
