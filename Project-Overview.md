@@ -69,3 +69,9 @@ Processing the ultrasonic ranger data gleans:
 # Project Management
 
 # Equipment
+- RTL2832U SDR USB dongle with antenna
+- 2x ESP32-C3-DevKit
+- Nucleo L496ZG development board
+- Disco L475 IOT01 development board
+- Mono Enclosed Speaker
+- MAX98357A audio amplifier
