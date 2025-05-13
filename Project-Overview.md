@@ -12,8 +12,7 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 
 # System Overview
 ## Hardware Architecture
-![hardware system overview drawio](https://github.com/user-attachments/assets/3ac34644-d155-48f8-aa16-f615dd021ec1)
-
+![hardware system overview drawio](https://github.com/user-attachments/assets/6478c334-f95d-4e4a-ab25-44b2a494c416)
 
 # Sensor Integration
 
