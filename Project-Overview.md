@@ -11,6 +11,9 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 5. **Dashboard** - the locations of planes should update frequently (>1Hz) on the dashboard and the dashboard must allow for clear and convenient viewing of nearby traffic. Information on the dashboard must be synchronised with announcements made by the speaker.
 
 # System Overview
+## Hardware Architecture
+![hardware system overview diagram](https://github.com/user-attachments/assets/52f95fe5-ec09-4330-87be-ef3bf03504a6)
+
 
 # Sensor Integration
 
@@ -22,4 +25,4 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 
 # Project Management
 
-# Equiptment
+# Equipment
