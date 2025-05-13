@@ -14,6 +14,13 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 ### Hardware Architecture
 ![hardware system overview drawio](https://github.com/user-attachments/assets/6478c334-f95d-4e4a-ab25-44b2a494c416)
 
+## Software Flow Charts
+### SDR Node
+### Base Node
+### Speaker Node
+### Ultrasonic Node
+### Dashboard
+
 # Sensor Integration
 The two data sources in this project are the RTL2832U SDR and an ultrasonic sensor. The SDR receives ADS-B packets which contain information about aircraft in its vicinty including aircraft position, velocity and operational status. The ultrasonic sensor is used to collect distance information which will be used to interpret hand gesture motions to control the speaker volume.
 
