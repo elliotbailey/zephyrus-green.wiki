@@ -70,7 +70,7 @@ Processing the ultrasonic ranger data gleans:
 ```mermaid
 ---
 config:
-  theme: mc
+  theme: neo
 ---
 gantt
     title CSSE4011 Project Timeline (Starting May 12, 2025)
@@ -82,7 +82,7 @@ gantt
     section Audio System
     Speaker driver & volume control          :2025-05-14, 3d
     Announcements over speaker               :2025-05-16, 2d
-    Speaker volume control w/ Ultrasonic     :2025-05-19, 3d
+    Volume control w/ Ultrasonic     :2025-05-19, 3d
     section Ultrasonic System
     Ultrasonic gesture recognition           :2025-05-14, 3d
     section SDR and Plane Tracking
