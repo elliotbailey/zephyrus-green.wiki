@@ -67,7 +67,7 @@ Processing the ultrasonic ranger data gleans:
 
 
 # Project Management
-<pre><code>
+```mermaid
 ---
 config:
   theme: mc
@@ -96,7 +96,7 @@ gantt
     section Milestones
     Project Milestone Presentation           :milestone, 2025-05-16, 0d
     Submission                               :milestone, 2025-05-30, 0d
- </code></pre>
+```
 
 # Equipment
 - RTL2832U SDR USB dongle with antenna
