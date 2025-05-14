@@ -18,6 +18,36 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 ### SDR Node
 ### Base Node
 ### Speaker Node
+```mermaid
+---
+config:
+  theme: forest
+---
+flowchart TD
+    A[Start] --> B[Parse WAV Header]
+    B --> C{Header Valid?}
+    C -->|No| D[Error: Invalid Header]
+    C -->|Yes| E[Initialize Memory Slab]
+    E --> F[Configure I2S Interface]
+    F --> G{Configuration Success?}
+    G -->|No| H[Error: I2S Config Failed]
+    G -->|Yes| I[Open WAV File]
+    I --> J[Check ultrasonic volume]
+    J --> K[Read File Data]
+    K --> L[Fill Memory Slab Blocks]
+    L --> M[Start I2S Transmission]
+    M --> N[Write Data to I2S]
+    N --> O{More Blocks?}
+    O -->|Yes| N
+    O -->|No| P{Drain I2S Queue}
+    P --> Q{More Data in File?}
+    Q -->|Yes| K
+    Q -->|No| R[Close File]
+    R --> S[Send Playback Status via MQTT]
+    S --> T[End]
+    D --> T
+    H --> T
+```
 ### Ultrasonic Node
 ### Dashboard
 
