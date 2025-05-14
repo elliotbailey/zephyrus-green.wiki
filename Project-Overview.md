@@ -124,7 +124,25 @@ flowchart TD
         F --> B
 ```
 ### Dashboard
+```mermaid
+%%{init: {
+  "theme": "neo-dark",
+  "themeVariables": {
+    "fontSize": "8px"
+  },
+  "flowchart": {
+    "nodeSpacing": 20,
+    "rankSpacing": 20
+  }
+}}%%
 
+flowchart TD
+        A([Initialise MQTT and Dashboard Display])
+        A --> B{"MQTT Received?"}
+        B --> |Yes|C(["Update Dashboard"])
+        B --> |No|B
+        C --> B
+```
 # Sensor Integration
 The two data sources in this project are the RTL2832U SDR and an ultrasonic sensor. The SDR receives ADS-B packets which contain information about aircraft in its vicinty including aircraft position, velocity and operational status. The ultrasonic sensor is used to collect distance information which will be used to interpret hand gesture motions to control the speaker volume.
 
