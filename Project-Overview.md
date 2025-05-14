@@ -18,10 +18,12 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 ### SDR Node
 ### Base Node
 ### Speaker Node
+<div style="transform: scale(0.5); transform-origin: top left;">
+  
 ```mermaid
 ---
 config:
-  theme: forest
+  theme: neo-dark
 ---
 flowchart TD
     A[Start] --> B[Parse WAV Header]
@@ -48,6 +50,7 @@ flowchart TD
     D --> T
     H --> T
 ```
+</div>
 ### Ultrasonic Node
 ### Dashboard
 
