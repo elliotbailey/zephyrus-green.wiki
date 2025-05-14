@@ -17,6 +17,32 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 ## Software Flow Charts
 ### SDR Node
 ### Base Node
+```mermaid
+%%{init: {
+  "theme": "neo-dark",
+  "themeVariables": {
+    "fontSize": "8px"
+  },
+  "flowchart": {
+    "nodeSpacing": 20,
+    "rankSpacing": 20
+  }
+}}%%
+
+flowchart TD
+        A(["Initialise Packet Parsing Thread"])
+        A --> B(["Initialise UART"])
+        B --> C(["Initialise MQTT"])
+        C --> D{"SDR Packet Received?"}
+        D --> |Yes|E(["Store buffer and update desired values"])
+        D --> |No|F(["Apply Kalman Filter Correction and Prediction"])
+        E --> F
+        F --> G{"Is plane predicted to land/take off?"}
+        G --> |Yes|H(["Communicate event and plane identification to Speaker Node through MQTT"])
+        G --> |No|I(["Update Dashboard"])
+        H --> I
+        I --> D
+```
 ### Speaker Node
 ```mermaid
 %%{init: {
