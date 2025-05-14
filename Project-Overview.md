@@ -16,6 +16,27 @@ The four main elements of this project are the RTL2832U node, the ultrasonic nod
 
 ## Software Flow Charts
 ### SDR Node
+```mermaid
+%%{init: {
+  "theme": "neo-dark",
+  "themeVariables": {
+    "fontSize": "8px"
+  },
+  "flowchart": {
+    "nodeSpacing": 20,
+    "rankSpacing": 20
+  }
+}}%%
+
+flowchart TD
+        A([Initialise UART and USB communication protocols])
+        A --> B{"ADS-B Packet Received?"}
+        B --> |Yes|C("Filter and Process Packet")
+        B --> |No|B
+        C --> D(["Send Processed Packet to Base Node via UART"])
+        D --> B
+        
+```
 ### Base Node
 ```mermaid
 %%{init: {
