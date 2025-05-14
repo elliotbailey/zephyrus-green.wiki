@@ -55,6 +55,27 @@ flowchart TD
     H --> T
 ```
 ### Ultrasonic Node
+```mermaid
+%%{init: {
+  "theme": "neo-dark",
+  "themeVariables": {
+    "fontSize": "8px"
+  },
+  "flowchart": {
+    "nodeSpacing": 20,
+    "rankSpacing": 20
+  }
+}}%%
+
+flowchart TD
+        A(["Initialise Ultrasonic Ranger"])
+        A --> B["Set TRIG Pin High"]
+        B --> C["Calculate Time that ORIG pin is High (us)"]
+        C --> D["Convert measured time to a distance separation and to a desired volume"]
+        D --> E["Communicate desired volume to speaker"]
+        E --> F["Wait 1 second"]
+        F --> B
+```
 ### Dashboard
 
 # Sensor Integration
