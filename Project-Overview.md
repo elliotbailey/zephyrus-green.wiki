@@ -163,7 +163,7 @@ A message protocol diagram is provided below:
 # Algorithms
 Aircraft positional and velocity data will be input into a Kalman filter to allow smooth and reliable estimates for aircraft tracking, avoiding jittery or inaccurate data resulting from missed packets. In particular, this may aid in tracking planes towards the edge of the SDR's range.
 
-Kalman filtering will also be used on the data collected by the ultrasonic node to smooth out physical noise in the user's gestures. 
+Kalman filtering will also be used on the data collected by the ultrasonic node to smooth out physical noise in the user's gestures and ensure that volume settings remain steady unless there is a clear desire for change. 
 
 # DIKW Pyramid
 The following DIKW Pyramid abstraction was developed 
@@ -173,15 +173,18 @@ The following DIKW Pyramid abstraction was developed
 
 ### Information
 Parsing transponder packets can reveal the following information:
-- Aircraft latitude and longitude
-- Aircraft velocity information
+- Aircraft latitude and longitude from GPS Measurement
+- Aircraft altitude from barometric pressure sensors
+- Aircraft velocity information from a variety of sensors that could consist of accelerometers, doppler velocity sensors and pitot tubes
 - Aircraft general information such as ICAO address and operation status
 
 Processing the ultrasonic ranger data gleans:
-- Distance of object from ultrasonic ranger
+- Distance of object (user's hand) from ultrasonic ranger
 
 ### Knowledge
 - Aircraft history through time-ordered sequence of positional and operational information
+- Velocity and direction based on data fusion of position change and velocity measurement
+- Aircraft status (Take-off / Landing / Emergency)
 - Hand movement over time based on ultrasonic distance readings
 
 ### Wisdom
