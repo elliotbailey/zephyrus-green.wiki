@@ -147,7 +147,9 @@ flowchart TD
 The two data sources in this project are the RTL2832U SDR and an ultrasonic sensor. The SDR receives ADS-B packets which contain information about aircraft in its vicinty including aircraft position, velocity and operational status. The ultrasonic sensor is used to collect distance information which will be used to interpret hand gesture motions to control the speaker volume.
 
 ### RTL2832U
-Packets will be received from the RTL2832U dongle by the Nucleo L496ZG board over a USB connection. The packets will be locally parsed, and then useful metrics such as positional information attached to plane codes will be forwarded to the base node over a wired UART connection.
+Packets will be received from the RTL2832U dongle by the Nucleo L496ZG board over a USB connection. The packets will be locally parsed, and then useful metrics such as positional information attached to plane codes will be forwarded to the base node over a wired UART connection. The ADS-B packets contain information derived from a variety of sensors measurements such as latitude and longitude from GPS data, altitude from pressure measurement and the velocity from accelerometers, doppler velocity sensors and pitot tubes. The Kalman filter will be used to smooth out data readings and obtain an accurate velocity and direction measurement by fusing the velocity measurement from the plane with the dynamic changes in latitude, longitude and altitude measurements over the time between measurements. Since different sensors are used to obtain the data used in the fusion, we can be confident in the velocity, direction and position obtained from the Kalman filter.
+
+
 
 ### Ultrasonic Ranger
 The ultrasonic ranger will be integrated by connecting it to GPIO pins on the Disco L475 IOT01 board. Data will be processed on the board, and then resulting volume adjustment information will be forwarded to the base node over Wifi using MQTT.
