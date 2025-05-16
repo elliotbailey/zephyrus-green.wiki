@@ -161,7 +161,7 @@ A message protocol diagram is provided below:
 ![message protocol diagram](https://github.com/user-attachments/assets/be6307eb-d244-497a-aec7-11f4afb25384)
 
 # Algorithms
-Aircraft positional and velocity data will be input into a Kalman filter to allow smooth and reliable estimates for aircraft tracking, avoiding jittery or inaccurate data resulting from missed packets. In particular, this may aid in tracking planes towards the edge of the SDR's range.
+Aircraft positional and velocity data will be input into a Kalman filter to allow smooth and reliable estimates for aircraft tracking, avoiding jittery or inaccurate data resulting from missed packets. In particular, this may aid in tracking planes towards the edge of the SDR's range. Position change and velocity measurements will be fused through the Kalman filter to account for inconsistent sensor measurement.
 
 Kalman filtering will also be used on the data collected by the ultrasonic node to smooth out physical noise in the user's gestures and ensure that volume settings remain steady unless there is a clear desire for change. 
 
