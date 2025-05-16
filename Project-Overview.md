@@ -173,9 +173,9 @@ The following DIKW Pyramid abstraction was developed
 
 ### Information
 Parsing transponder packets can reveal the following information:
-- Aircraft latitude and longitude from GPS Measurement
-- Aircraft altitude from barometric pressure sensors
-- Aircraft velocity information from a variety of sensors that could consist of accelerometers, doppler velocity sensors and pitot tubes
+- Aircraft latitude and longitude from the plane's GPS Measurement
+- Aircraft altitude from the plane's barometric pressure sensors
+- Aircraft velocity information from a variety of the plane's sensors that could consist of accelerometers, doppler velocity sensors and pitot tubes
 - Aircraft general information such as ICAO address and operation status
 
 Processing the ultrasonic ranger data gleans:
