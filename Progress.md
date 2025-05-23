@@ -3,3 +3,12 @@ This document will be act as a changelog and be updated when contributions are m
 
 ## 13/05/2025
 Git repository wiki created and initial project overview outlined.
+
+## 16/05/2025
+More of milestone outlined.
+
+## 17/05/2025
+Initial work with TV-tuner done. Packets able to be read via a laptop and decoded in Python. Basic plotting of detected ferries on a map.
+
+## 23/05/2025
+Base node able to connect to wifi.
