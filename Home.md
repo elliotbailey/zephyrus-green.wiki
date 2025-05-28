@@ -1,7 +1,7 @@
 # zephyrus-green
-***A real-time RTL-SDR based traffic monitor for Brisbane Airport***
+***A real-time RTL-SDR based ferry monitor***
 
-Real-time traffic at Brisbane Airport will be monitored by detecting ADS-B transponder packets from nearby planes. Traffic information will be announced using a speaker which can be controlled using hand gestures. Plane locations will be visualised in a map-based software.
+Real-time ferry traffic will be monitored by detecting ADS-B transponder packets. Ferry docking information will be announced using a speaker whose volume can be controlled using hand gestures. Ferry locations will be visualised in a map-based software.
 
 ## Team Members
 ### Travis Graham
