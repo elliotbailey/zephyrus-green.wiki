@@ -11,7 +11,7 @@ More of milestone outlined.
 Initial work with TV-tuner done. Packets able to be read via a laptop and decoded in Python. Basic plotting of detected ferries on a map.
 
 ## 20/05/2025
-Initial framework of MQTT laid out, required CONFIGS collated and MQTT functions written.
+Initial framework of MQTT laid out, required CONFIGS collated, #defines created and MQTT functions written. Not yet functional.
 
 ## 22/05/2025
 Ultrasonic node able to DNS resolve and connect to wifi, but unable to connect to HiveMQ (Error with authentication certificate).
