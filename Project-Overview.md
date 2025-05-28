@@ -1,14 +1,14 @@
 # Scenario
-The goal of this project is to develop a real-time plane traffic monitor for Brisbane Airport, where planes are tracked using an RTL2832U to receive ADS-B transponder packets. To inform the user of traffic information, a speaker will announce relevant information such as flight codes and take-off/landing information. As the user may desire control over the speaker volume, an ultrasonic sensor will be used to implement gesture detection for convenient control. Meanwhile, plane position information will be visualised using mapping software.
+The goal of this project is to develop a real-time ferry traffic monitor for Brisbane Airport, where ferrys are tracked using an RTL2832U to receive ADS-B transponder packets. To inform the user of traffic information, a speaker will announce relevant information such as flight codes and take-off/landing information. As the user may desire control over the speaker volume, an ultrasonic sensor will be used to implement gesture detection for convenient control. Meanwhile, ferry position information will be visualised using mapping software.
 
 # Deliverables and Key Performance Indicators
 The four main elements of this project are the RTL2832U node, the ultrasonic node, the speaker node and the visualisation software. To evaluate whether the elements have been implemented effectively, the following Key Performance Indicators were developed:
 
 1. **Speaker volume** - speaker volume can be accurately adjusted using hand gestures detected by the ultrasonic sensor. The algorithm interpreting raw data from the sensor allows the user to easily control the volume without harsh transitions.
-2. **Announcements** - the speaker can correctly announce traffic information such as the flight code of a plane taking off or landing. Audio should be clear and understandable.
+2. **Announcements** - the speaker can correctly announce traffic information such as the flight code of a ferry docking or leaving. Audio should be clear and understandable.
 3. **Reliable communication** - communication using MQTT must be reliable and function when connected to WiFi. UART connections must also function reliably. Packets sent by one device should be received and actioned within 100ms by another.
-4. **Plane tracking** - combining a Kalman filter with incoming ADS-B packets from the SDR should result in a smooth model of real-time aircraft position and velocity. Tracking should not be jittery or inaccurate.
-5. **Dashboard** - the locations of planes should update frequently (>1Hz) on the dashboard and the dashboard must allow for clear and convenient viewing of nearby traffic. Information on the dashboard must be synchronised with announcements made by the speaker.
+4. **Ferry tracking** - combining a Kalman filter with incoming ADS-B packets from the SDR should result in a smooth model of real-time aircraft position and velocity. Tracking should not be jittery or inaccurate.
+5. **Dashboard** - the locations of ferry's should update frequently (>1Hz) on the dashboard and the dashboard must allow for clear and convenient viewing of nearby traffic. Information on the dashboard must be synchronised with announcements made by the speaker.
 
 # System Overview
 ### Hardware Architecture
@@ -58,8 +58,8 @@ flowchart TD
         D --> |Yes|E(["Store buffer and update desired values"])
         D --> |No|F(["Apply Kalman Filter Correction and Prediction"])
         E --> F
-        F --> G{"Is plane predicted to land/take off?"}
-        G --> |Yes|H(["Communicate event and plane identification to Speaker Node through MQTT"])
+        F --> G{"Is ferry predicted to land/take off?"}
+        G --> |Yes|H(["Communicate event and ferry identification to Speaker Node through MQTT"])
         G --> |No|I(["Update Dashboard"])
         H --> I
         I --> D
@@ -147,7 +147,7 @@ flowchart TD
 The two data sources in this project are the RTL2832U SDR and an ultrasonic sensor. The SDR receives ADS-B packets which contain information about aircraft in its vicinty including aircraft position, velocity and operational status. The ultrasonic sensor is used to collect distance information which will be used to interpret hand gesture motions to control the speaker volume.
 
 ### RTL2832U
-Packets will be received from the RTL2832U dongle by the Nucleo L496ZG board over a USB connection. The packets will be locally parsed, and then useful metrics such as positional information attached to plane codes will be forwarded to the base node over a wired UART connection. The ADS-B packets contain information derived from a variety of sensors measurements such as latitude and longitude from GPS data, altitude from pressure measurement and the velocity from accelerometers, doppler velocity sensors and pitot tubes. The Kalman filter will be used to smooth out data readings and obtain an accurate velocity and direction measurement by fusing the velocity measurement from the plane with the dynamic changes in latitude, longitude and altitude measurements over the time between measurements. Since different sensors are used to obtain the data used in the fusion, we can be confident in the velocity, direction and position obtained from the Kalman filter.
+Packets will be received from the RTL2832U dongle by the Nucleo L496ZG board over a USB connection. The packets will be locally parsed, and then useful metrics such as positional information attached to ferry codes will be forwarded to the base node over a wired UART connection. The ADS-B packets contain information derived from a variety of sensors measurements such as latitude and longitude from GPS data, altitude from pressure measurement and the velocity from accelerometers, doppler velocity sensors and pitot tubes. The Kalman filter will be used to smooth out data readings and obtain an accurate velocity and direction measurement by fusing the velocity measurement from the ferry with the dynamic changes in latitude, longitude and altitude measurements over the time between measurements. Since different sensors are used to obtain the data used in the fusion, we can be confident in the velocity, direction and position obtained from the Kalman filter.
 
 
 
@@ -161,7 +161,7 @@ A message protocol diagram is provided below:
 ![message protocol diagram](https://github.com/user-attachments/assets/be6307eb-d244-497a-aec7-11f4afb25384)
 
 # Algorithms
-Aircraft positional and velocity data will be input into a Kalman filter to allow smooth and reliable estimates for aircraft tracking, avoiding jittery or inaccurate data resulting from missed packets. In particular, this may aid in tracking planes towards the edge of the SDR's range. Position change and velocity measurements will be fused through the Kalman filter to account for inconsistent sensor measurement.
+Aircraft positional and velocity data will be input into a Kalman filter to allow smooth and reliable estimates for aircraft tracking, avoiding jittery or inaccurate data resulting from missed packets. In particular, this may aid in tracking ferry towards the edge of the SDR's range. Position change and velocity measurements will be fused through the Kalman filter to account for inconsistent sensor measurement.
 
 Kalman filtering will also be used on the data collected by the ultrasonic node to smooth out physical noise in the user's gestures and ensure that volume settings remain steady unless there is a clear desire for change. 
 
@@ -173,9 +173,9 @@ The following DIKW Pyramid abstraction was developed
 
 ### Information
 Parsing transponder packets can reveal the following information:
-- Aircraft latitude and longitude from the plane's GPS Measurement
-- Aircraft altitude from the plane's barometric pressure sensors
-- Aircraft velocity information from a variety of the plane's sensors that could consist of accelerometers, doppler velocity sensors and pitot tubes
+- Aircraft latitude and longitude from the ferry's GPS Measurement
+- Aircraft altitude from the ferry's barometric pressure sensors
+- Aircraft velocity information from a variety of the ferry's sensors that could consist of accelerometers, doppler velocity sensors and pitot tubes
 - Aircraft general information such as ICAO address and operation status
 
 Processing the ultrasonic ranger data gleans:
@@ -189,7 +189,7 @@ Processing the ultrasonic ranger data gleans:
 
 ### Wisdom
 - Prediction of future flight path
-- Announcements of important events such as plane taking off/landing
+- Announcements of important events such as ferry taking off/landing
 - Calculated intent of user based on hand movement over time and corresponding speaker level adjustment (e.g., lowering hand indicates reducing the speaker volume)
 
 
@@ -212,10 +212,10 @@ gantt
     Volume control w/ Ultrasonic     :2025-05-19, 3d
     section Ultrasonic System
     Ultrasonic gesture recognition           :2025-05-14, 3d
-    section SDR and Plane Tracking
+    section SDR and Ferry Tracking
     RTL2832U dongle driver                   :2025-05-14, 4d
     Kalman filter with SDR + ADS-B           :2025-05-19, 3d
-    Plane tracking w/ Kalman filter          :2025-05-22, 4d
+    Ferry tracking w/ Kalman filter          :2025-05-22, 4d
     section Communication and UI
     Dashboard display >1Hz                   :2025-05-27, 3d
     MQTT node communication                  :2025-05-21, 4d
