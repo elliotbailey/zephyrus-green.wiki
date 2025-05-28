@@ -31,3 +31,6 @@ Disco board wifi connection capabilities refined. DNS resolving attempted howeve
 The problem with the ultrasonic interrupt was resolved and the model correctly determines a 'Volume Down' motion. A 'Volume Up' motion is also detected but sometimes mistaken for a 'Volume Down' gesture. When this was combined with necessary MQTT, there were issues with RAM usage on the esp32. A plan to chain the nucleo board to the esp32 has been devised, as this should enable the esp32 (At 90% RAM capacity with MQTT included) to simply focus on MQTT operations whilst the nucleo board can focus on the ultrasonic machine learning model, also allowing more room for a more intricate model to be used. MQTT code was incorporated into the speaker node, and now the speaker can correctly raise and lower the volume as directed via MQTT. The ultrasonic and speaker nodes can effectively communicate with each other via MQTT as required.
 
 Successful HTTP get request sent from disco board. Works with known IP addresses but thus far no DNS resolving capabilities.
+
+## 29/05/2025
+Base node can now receive ship coordinates from web server. Base node can send volume changes to web server by post request, and in turn web server can forward these to MQTT broker.
