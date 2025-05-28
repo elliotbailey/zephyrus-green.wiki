@@ -12,3 +12,6 @@ Initial work with TV-tuner done. Packets able to be read via a laptop and decode
 
 ## 23/05/2025
 Base node able to connect to wifi.
+
+## 28/05/2025
+Disco board wifi connection capabilities refined. DNS resolving attempted however no success at this point.
